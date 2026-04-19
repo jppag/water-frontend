@@ -48,36 +48,10 @@ function IconButton({
 
 export default function NavBar({ onHistoryClick, onConfigClick }: NavBarProps) {
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        width: '100%',
-        padding: '0 4px',
-      }}
-    >
+    <div style={{ display: 'flex', gap: '8px' }}>
       <IconButton onClick={onHistoryClick} label="View history">
         <History size={20} />
       </IconButton>
-
-      {/* App title */}
-      <div
-        style={{
-          fontFamily: 'var(--font-display)',
-          fontWeight: 700,
-          fontSize: '1.1rem',
-          color: 'var(--color-text-primary)',
-          letterSpacing: '-0.01em',
-          background: 'linear-gradient(135deg, var(--color-accent-start), var(--color-accent-end))',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-        }}
-      >
-        Daily Water
-      </div>
-
       <IconButton onClick={onConfigClick} label="Open settings">
         <Settings size={20} />
       </IconButton>

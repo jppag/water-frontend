@@ -30,42 +30,47 @@ function Dashboard() {
           overflow: 'hidden',
         }}
       >
-        {/* Top-left glow */}
         <div
           style={{
             position: 'absolute',
             top: '-20%',
-            left: '-15%',
-            width: '60vw',
-            height: '60vw',
-            background: 'radial-gradient(circle, rgba(13,231,242,0.06) 0%, transparent 65%)',
+            left: '-10%',
+            width: '50%',
+            height: '50%',
+            background: 'radial-gradient(circle, rgba(13,231,242,0.1) 0%, transparent 65%)',
             borderRadius: '50%',
+            filter: 'blur(120px)',
           }}
         />
-        {/* Bottom-right glow */}
         <div
           style={{
             position: 'absolute',
             bottom: '-20%',
-            right: '-15%',
-            width: '55vw',
-            height: '55vw',
-            background: 'radial-gradient(circle, rgba(79,170,254,0.05) 0%, transparent 65%)',
+            right: '-10%',
+            width: '60%',
+            height: '60%',
+            background: 'radial-gradient(circle, rgba(79,170,254,0.1) 0%, transparent 65%)',
             borderRadius: '50%',
+            filter: 'blur(150px)',
           }}
         />
-        {/* Center subtle glow */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '40%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '40vw',
-            height: '40vw',
-            background: 'radial-gradient(circle, rgba(13,231,242,0.03) 0%, transparent 70%)',
-            borderRadius: '50%',
-          }}
+      </div>
+
+      {/* Nav — fixed top-right */}
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          right: 0,
+          padding: '32px',
+          zIndex: 50,
+          display: 'flex',
+          gap: '8px',
+        }}
+      >
+        <NavBar
+          onHistoryClick={() => setHistoryOpen(true)}
+          onConfigClick={() => setConfigOpen(true)}
         />
       </div>
 
@@ -84,30 +89,57 @@ function Dashboard() {
           boxSizing: 'border-box',
         }}
       >
-        {/* Nav */}
-        <div style={{ width: '100%', paddingTop: '24px', paddingBottom: '8px' }}>
-          <NavBar
-            onHistoryClick={() => setHistoryOpen(true)}
-            onConfigClick={() => setConfigOpen(true)}
-          />
-        </div>
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '100%',
+          }}
+        >
+          {/* Daily Goal header */}
+          <div style={{ textAlign: 'center', marginBottom: 40 }}>
+            <h1
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontWeight: 600,
+                fontSize: '1.875rem',
+                color: 'var(--color-text-primary)',
+                letterSpacing: '0.01em',
+                margin: 0,
+              }}
+            >
+              Daily Goal
+            </h1>
+            <p
+              style={{
+                fontFamily: 'var(--font-ui)',
+                fontWeight: 500,
+                fontSize: '0.9rem',
+                color: 'var(--color-text-secondary)',
+                marginTop: 4,
+                marginBottom: 0,
+              }}
+            >
+              {state.config.dailyGoalMl.toLocaleString()} ml
+            </p>
+          </div>
 
-        {/* Spacer */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '36px', width: '100%', paddingBottom: '40px' }}>
           {/* Bottle */}
-          <WaterBottle />
+          <div style={{ marginBottom: 64 }}>
+            <WaterBottle />
+          </div>
 
           {/* Preset pills + plus button */}
           <div
             style={{
-              width: '100%',
               display: 'flex',
-              flexDirection: 'row',
-              gap: '10px',
-              overflowX: 'auto',
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none',
-              paddingBottom: '4px',
+              gap: 12,
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+              width: '100%',
             }}
           >
             {state.config.presets.map((amount, i) => (
@@ -122,7 +154,6 @@ function Dashboard() {
       <ConfigModal isOpen={configOpen} onClose={() => setConfigOpen(false)} />
       <CustomAmountModal isOpen={customOpen} onClose={() => setCustomOpen(false)} />
       <HistoryModal isOpen={historyOpen} onClose={() => setHistoryOpen(false)} />
-
     </>
   );
 }

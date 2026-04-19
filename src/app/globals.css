@@ -126,3 +126,11 @@ input[type='number']::-webkit-outer-spin-button {
     text-wrap: balance;
   }
 }
+
+@keyframes wave {
+  0%   { transform: translateX(0) scaleY(1); }
+  50%  { transform: translateX(-25%) scaleY(0.95); }
+  100% { transform: translateX(-50%) scaleY(1); }
+}
+.wave-fast { animation: wave 4s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite; }
+.wave-slow { animation: wave 6s cubic-bezier(0.36, 0.45, 0.63, 0.53) reverse infinite; }
