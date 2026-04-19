@@ -1,0 +1,41 @@
+/* Midnight Abyss Design System — CSS Custom Properties */
+
+:root {
+  /* Colors */
+  --color-background: #090c15;
+  --color-accent-start: #0de7f2;
+  --color-accent-end: #4faafe;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-surface-hover: rgba(255, 255, 255, 0.08);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-highlight: rgba(255, 255, 255, 0.12);
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #8b95a5;
+
+  /* Gradients */
+  --gradient-accent: linear-gradient(135deg, var(--color-accent-start), var(--color-accent-end));
+
+  /* Typography */
+  --font-display: var(--font-fredoka), 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-ui: var(--font-lexend), 'Lexend', system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-quicksand), 'Quicksand', system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --radius-modal: 24px;
+  --radius-pill: 9999px;
+  --radius-icon: 50%;
+
+  /* Easing */
+  --ease-fluid: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shadows / Glows */
+  --glow-accent: 0 0 32px rgba(13, 231, 242, 0.3), 0 0 64px rgba(13, 231, 242, 0.1);
+  --glow-cta: 0 4px 24px rgba(13, 231, 242, 0.25), 0 2px 8px rgba(79, 170, 254, 0.2);
+
+  /* Glass */
+  --glass-background: var(--color-surface);
+  --glass-blur: blur(16px);
+  --glass-border: 1px solid var(--color-border);
+}
